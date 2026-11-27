@@ -194,6 +194,195 @@ function sharePost(){
  }
 }
 </script>
+<!-- PRINCE WORLD LOCAL & WORLD -->
+<section id="pw-main" style="padding:16px;background:#f3f6fc;border-radius:14px;margin:15px 0;">
+
+<style>
+#pw-main *{box-sizing:border-box}
+.pw-tab{padding:13px;border:0;border-radius:9px;background:#123b70;color:white;font-weight:bold;flex:1}
+.pw-card{background:white;padding:14px;margin:12px 0;border-radius:10px;border:1px solid #ddd}
+.pw-field{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:7px}
+.pw-btn{padding:12px;background:#147a48;color:white;border:0;border-radius:8px;width:100%;margin-top:8px}
+</style>
+
+<h2 style="color:#123b70;text-align:center">🌍 PRINCE WORLD</h2>
+<p style="text-align:center">Local & International Job Network</p>
+
+<div style="display:flex;gap:10px">
+<button class="pw-tab" onclick="pwShow('local')">🏠 LOCAL</button>
+<button class="pw-tab" onclick="pwShow('world')">🌍 WORLD</button>
+</div>
+
+<div id="pw-form" style="background:white;padding:12px;margin-top:15px;border-radius:10px">
+<h3 id="pw-heading">🏠 LOCAL JOB</h3>
+
+<input id="pw-title" class="pw-field" placeholder="কাজের নাম">
+
+<textarea id="pw-description" class="pw-field" placeholder="কাজের বিস্তারিত বিবরণ"></textarea>
+
+<input id="pw-country" class="pw-field" placeholder="দেশের নাম">
+
+<input id="pw-city" class="pw-field" placeholder="শহর / এলাকার নাম">
+
+<input id="pw-pay" class="pw-field" placeholder="বেতন / পারিশ্রমিক">
+
+<div id="pw-recruit-box" style="display:none">
+<label>কোন দেশ থেকে কর্মী নিতে চান?</label>
+<input id="pw-recruit" class="pw-field" placeholder="যেমন: Bangladesh">
+</div>
+
+<button class="pw-btn" onclick="pwPost()">📢 কাজ পোস্ট করুন</button>
+</div>
+
+<h3 id="pw-list-heading">📍 কাছের কাজগুলো</h3>
+<p id="pw-location-status" style="font-size:13px;color:#555">আপনার অবস্থান শনাক্ত করার চেষ্টা হচ্ছে...</p>
+<div id="pw-jobs"></div>
+
+<p style="font-size:12px;color:#777">
+নিয়োগকর্তার পরিচয়, চাকরির চুক্তি, ওয়ার্ক পারমিট এবং ভিসা যাচাই করে এগিয়ে যান।
+</p>
+</section>
+
+<script>
+(function(){
+let pwMode="local";
+let pwLat=null,pwLng=null;
+
+function pwDistance(a,b,c,d){
+ const R=6371;
+ const rad=x=>x*Math.PI/180;
+ const x=rad(c-a),y=rad(d-b);
+ const h=Math.sin(x/2)**2+
+ Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;
+ return 2*R*Math.asin(Math.sqrt(h));
+}
+
+function pwGetJobs(){
+ try{return JSON.parse(localStorage.getItem("pw_all_jobs")||"[]")}
+ catch(e){return []}
+}
+
+window.pwShow=function(mode){
+ pwMode=mode;
+ document.getElementById("pw-heading").textContent=
+ mode==="local"?"🏠 LOCAL JOB":"🌍 WORLD JOB";
+ document.getElementById("pw-recruit-box").style.display=
+ mode==="world"?"block":"none";
+ document.getElementById("pw-list-heading").textContent=
+ mode==="local"?"📍 কাছের কাজগুলো":"🌍 আন্তর্জাতিক চাকরি";
+ pwRender();
+};
+
+window.pwPost=function(){
+ const title=document.getElementById("pw-title").value.trim();
+ const description=document.getElementById("pw-description").value.trim();
+ const country=document.getElementById("pw-country").value.trim();
+ const city=document.getElementById("pw-city").value.trim();
+ const pay=document.getElementById("pw-pay").value.trim();
+ const recruit=document.getElementById("pw-recruit").value.trim();
+
+ if(!title||!description||!country||!pay){
+  alert("কাজের নাম, বিবরণ, দেশ ও বেতন পূরণ করুন");
+  return;
+ }
+ if(pwMode==="world"&&!recruit){
+  alert("কোন দেশ থেকে কর্মী নিতে চান লিখুন");
+  return;
+ }
+
+ const jobs=pwGetJobs();
+ jobs.unshift({
+ id:Date.now(),
+ mode:pwMode,
+ title,description,country,city,pay,recruit,
+ lat:pwLat,lng:pwLng,
+ date:new Date().toISOString()
+ });
+
+ localStorage.setItem("pw_all_jobs",JSON.stringify(jobs));
+
+ ["pw-title","pw-description","pw-country","pw-city","pw-pay","pw-recruit"]
+ .forEach(id=>document.getElementById(id).value="");
+
+ alert("আপনার কাজের পোস্ট সংরক্ষণ হয়েছে");
+ pwRender();
+};
+
+function pwRender(){
+ const list=document.getElementById("pw-jobs");
+ list.innerHTML="";
+ let jobs=pwGetJobs().filter(j=>j.mode===pwMode);
+
+ if(pwMode==="local"&&pwLat!==null){
+  jobs.sort((a,b)=>{
+   const da=a.lat==null?Infinity:pwDistance(pwLat,pwLng,a.lat,a.lng);
+   const db=b.lat==null?Infinity:pwDistance(pwLat,pwLng,b.lat,b.lng);
+   return da-db;
+  });
+ }
+
+ if(!jobs.length){
+  list.textContent="এখনো কোনো কাজ পোস্ট হয়নি।";
+  return;
+ }
+
+ jobs.forEach(j=>{
+  const card=document.createElement("div");
+  card.className="pw-card";
+
+  const h=document.createElement("h3");
+  h.textContent=j.title;
+
+  const desc=document.createElement("p");
+  desc.textContent=j.description;
+
+  const details=document.createElement("p");
+  details.textContent="📍 "+j.city+" "+j.country+" | 💰 "+j.pay;
+
+  card.append(h,desc,details);
+
+  if(j.mode==="world"){
+   const r=document.createElement("p");
+   r.textContent="🌐 কর্মী প্রয়োজন: "+j.recruit;
+   card.append(r);
+  }
+
+  if(j.mode==="local"&&pwLat!==null&&j.lat!==null){
+   const distance=document.createElement("p");
+   distance.textContent="📍 দূরত্ব: "+
+    pwDistance(pwLat,pwLng,j.lat,j.lng).toFixed(1)+" কিমি";
+   card.append(distance);
+  }
+
+  const button=document.createElement("button");
+  button.className="pw-btn";
+  button.textContent="আমি কাজটি করতে আগ্রহী";
+  button.onclick=()=>alert("যোগাযোগের ব্যবস্থা Firebase ও ব্যবহারকারী অ্যাকাউন্ট যুক্ত করার পর চালু হবে।");
+  card.append(button);
+  list.append(card);
+ });
+}
+
+if(navigator.geolocation){
+ navigator.geolocation.getCurrentPosition(pos=>{
+  pwLat=pos.coords.latitude;
+  pwLng=pos.coords.longitude;
+  document.getElementById("pw-location-status").textContent=
+  "আপনার অবস্থান পাওয়া গেছে। কাছের কাজ আগে দেখানো হচ্ছে।";
+  pwRender();
+ },()=>{
+  document.getElementById("pw-location-status").textContent=
+  "অবস্থান পাওয়া যায়নি। কাজের তালিকা সাধারণভাবে দেখানো হচ্ছে।";
+ });
+}else{
+ document.getElementById("pw-location-status").textContent=
+ "এই ব্রাউজারে অবস্থান সুবিধা নেই।";
+}
+
+pwShow("local");
+})();
+</script>
+
 
 </body>
 </html>
