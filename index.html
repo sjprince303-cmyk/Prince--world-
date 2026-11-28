@@ -1,701 +1,196 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b">
 <title>Prince World</title>
-
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f0f2f5;color:#222}
-header{background:#1877f2;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0}
-.container{max-width:650px;margin:auto;padding:12px}
-.card,.post,.pw-card{background:white;padding:15px;border-radius:12px;margin-bottom:15px;box-shadow:0 1px 4px #ccc}
-input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
-button{border:0;background:#1877f2;color:white;padding:11px 15px;border-radius:8px;cursor:pointer}
-button:disabled{opacity:.5}
-.full{width:100%;margin-top:7px}
-.green{background:#147a48}
-.red{background:#c0392b}
-.gold{background:#d99b00}
-.pw-tabs{display:flex;gap:10px}
-.pw-tabs button{flex:1;background:#123b70}
-small{color:#777}
-nav{display:flex;justify-content:space-around;background:white;padding:14px;position:sticky;bottom:0}
-nav a{text-decoration:none;color:#1877f2;font-weight:bold}
-.hidden{display:none}
-.status{padding:10px;border-radius:8px;background:#eaf2ff}
-.boost-label{background:#fff3cd;color:#805b00;padding:5px 9px;border-radius:6px;display:inline-block;margin:5px 0}
-.comment-box{background:#f0f2f5;padding:9px;border-radius:9px;margin:7px 0}
-.like-button{background:#e8f0fe;color:#1877f2;font-weight:bold}
-.liked{background:#ffe5ec;color:#d62957}
+:root{--bg:#10131b;--panel:#1b2130;--panel2:#222a3b;--gold:#d6ad55;--gold2:#f0d28a;--text:#f5f2e9;--muted:#aab1c0;--line:#343d50;--red:#e66b72;--green:#64c99a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:10px 13px}button.primary{background:linear-gradient(135deg,#b98a36,#e5c477);color:#17130a;border:0;font-weight:700}button.danger{color:#ffb4b8;border-color:#75434a}button:disabled{opacity:.5;cursor:not-allowed}input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#111723;color:var(--text);outline:none}textarea{min-height:90px;resize:vertical}label{display:block;color:var(--muted);font-size:13px;margin:9px 0 5px}.hidden{display:none!important}.muted{color:var(--muted)}.gold{color:var(--gold2)}.small{font-size:12px}.wrap{max-width:1100px;margin:auto;padding:14px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#10131bf2;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line);padding:10px 14px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;color:var(--gold2)}.globe{font-size:27px}.topright{display:flex;gap:7px;align-items:center}.tabs{display:flex;gap:7px;overflow:auto;padding:12px 0}.tabs button{white-space:nowrap}.tabs button.active{border-color:var(--gold);color:var(--gold2)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}.card h3{margin:0 0 10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}.stack{display:grid;gap:9px}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#333;flex:0 0 auto;border:1px solid var(--gold)}.cover{height:145px;background:linear-gradient(120deg,#262d40,#73562a);border-radius:12px;object-fit:cover;width:100%}.posthead{display:flex;align-items:center;gap:9px}.postbody{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}.postmedia{width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:#0c1018}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{padding:7px 10px}.pill{display:inline-block;border:1px solid var(--line);padding:3px 8px;border-radius:20px;color:var(--gold2);font-size:12px}.notice{padding:10px;border-radius:10px;background:#2b2530;color:#f0d28a;margin:10px 0}.success{color:var(--green)}.error{color:#ff9ca3}.section{display:none}.section.active{display:block}.auth{max-width:440px;margin:7vh auto}.comment{border-top:1px solid var(--line);padding:8px 0}.footer{padding:25px 5px;text-align:center;color:var(--muted);font-size:12px}.storystrip{display:flex;gap:10px;overflow:auto}.story{min-width:82px;text-align:center}.story img{width:62px;height:62px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}.modalback{position:fixed;inset:0;background:#000a;z-index:10;display:grid;place-items:center;padding:15px}.modal{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;width:min(520px,100%);max-height:90vh;overflow:auto}.link{color:var(--gold2);text-decoration:underline;cursor:pointer}.feedimg{max-width:100%}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.top{padding:8px}.brand{font-size:17px}.wrap{padding:10px}.tabs{padding:8px 0}.card{padding:12px}}
 </style>
 </head>
-
 <body>
-
-<header>
-<h2>🌍 Prince World</h2>
-<span>👤</span>
+<header class="top">
+ <div class="brand"><span class="globe">🌍</span> PRINCE WORLD</div>
+ <div class="topright"><span id="who" class="small muted"></span><button id="logoutBtn" class="hidden" onclick="logout()">লগআউট</button></div>
 </header>
 
-<div class="container">
-
-<div class="card" id="authBox">
-<h3>👤 Prince World Account</h3>
-<div id="authStatus" class="status">লগইন করুন অথবা নতুন অ্যাকাউন্ট খুলুন।</div>
-<input id="email" type="email" placeholder="আপনার ইমেইল">
-<input id="password" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
-<button class="full" onclick="registerUser()">নতুন অ্যাকাউন্ট খুলুন</button>
-<button class="full green" onclick="loginUser()">লগইন করুন</button>
-<button class="full red hidden" id="logoutBtn" onclick="logoutUser()">লগআউট</button>
-</div>
-
-<div class="card">
-<h3>স্বাগতম Prince World-এ ❤️</h3>
-<p>কাজ খুঁজুন, কাজ পোস্ট করুন এবং সারা বিশ্বের মানুষের সঙ্গে যুক্ত হোন।</p>
-</div>
-
-<!-- SOCIAL POST -->
-<div class="card">
-<h3>What's on your mind?</h3>
-<textarea id="postText" rows="3" placeholder="তুমি কী ভাবছো?"></textarea>
-<button onclick="addPost()">পোস্ট করো</button>
-</div>
-
-<h3>📰 নিউজ ফিড</h3>
-<div id="feed"></div>
-
-<!-- JOB NETWORK -->
-<section class="card" id="pw-main">
-<h2 style="text-align:center;color:#123b70">🌍 PRINCE WORLD</h2>
-<p style="text-align:center">Local & International Job Network</p>
-
-<div class="pw-tabs">
-<button onclick="pwShow('local')">🏠 LOCAL</button>
-<button onclick="pwShow('world')">🌍 WORLD</button>
-</div>
-
-<h3 id="pw-heading">🏠 LOCAL JOB</h3>
-
-<input id="pw-title" placeholder="কাজের নাম">
-<textarea id="pw-description" placeholder="কাজের বিস্তারিত বিবরণ"></textarea>
-<input id="pw-country" placeholder="দেশের নাম">
-<input id="pw-city" placeholder="শহর / এলাকার নাম">
-<input id="pw-pay" placeholder="বেতন / পারিশ্রমিক">
-
-<div id="pw-recruit-box" class="hidden">
-<label>কোন দেশ থেকে কর্মী নিতে চান?</label>
-<input id="pw-recruit" placeholder="যেমন: Bangladesh">
-</div>
-
-<button class="full green" onclick="pwPost()">📢 কাজ পোস্ট করুন</button>
-
-<h3 id="pw-list-heading">📍 কাছের কাজগুলো</h3>
-<p id="pw-location-status"><small>অবস্থান শনাক্ত করা হচ্ছে...</small></p>
-<div id="pw-jobs">লোড হচ্ছে...</div>
-
-<p><small>চাকরির চুক্তি, নিয়োগকর্তা, ভিসা ও ওয়ার্ক পারমিট যাচাই করে এগিয়ে যান।</small></p>
+<main class="wrap">
+<section id="authView" class="auth">
+ <div class="card">
+  <h2 class="gold">Prince World-এ স্বাগতম</h2>
+  <p class="muted">মানুষ, কাজ ও সুযোগের আন্তর্জাতিক নেটওয়ার্ক</p>
+  <div class="tabs"><button id="loginTab" class="active" onclick="authMode('login')">লগইন</button><button id="registerTab" onclick="authMode('register')">নতুন অ্যাকাউন্ট</button></div>
+  <div id="authMessage" class="notice hidden"></div>
+  <label>ইমেইল</label><input id="authEmail" type="email" autocomplete="email" placeholder="আপনার ইমেইল">
+  <label>পাসওয়ার্ড</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
+  <div id="registerFields" class="hidden">
+   <label>আপনার নাম</label><input id="regName" placeholder="পূর্ণ নাম">
+   <label>দেশ</label><input id="regCountry" placeholder="যেমন: Bangladesh">
+  </div>
+  <button class="primary" style="width:100%;margin-top:14px" onclick="submitAuth()">চালিয়ে যান</button>
+  <button style="width:100%;margin-top:8px" onclick="resetPassword()">পাসওয়ার্ড ভুলে গেছেন?</button>
+ </div>
 </section>
 
-<!-- ADMIN PANEL -->
-<section class="card hidden" id="adminPanel">
-<h3>👑 অ্যাডমিন বুস্ট নিয়ন্ত্রণ</h3>
-<div id="adminRequests">লোড হচ্ছে...</div>
+<section id="appView" class="hidden">
+ <nav class="tabs" id="mainTabs">
+  <button class="active" data-tab="home">হোম</button><button data-tab="profile">প্রোফাইল</button><button data-tab="people">মানুষ</button><button data-tab="jobs">চাকরি</button><button data-tab="stories">স্টোরি</button><button data-tab="messages">মেসেঞ্জার</button><button data-tab="communities">গ্রুপ ও পেজ</button><button data-tab="boost">বুস্ট</button><button data-tab="admin" id="adminTab" class="hidden">সুপার অ্যাডমিন</button>
+ </nav>
+
+ <section id="home" class="section active">
+  <div class="card"><h3 class="gold">নতুন পোস্ট</h3>
+   <textarea id="postText" placeholder="আপনার মনের কথা লিখুন..."></textarea>
+   <div class="grid">
+    <div><label>ছবি/ভিডিওর HTTPS লিংক (ঐচ্ছিক)</label><input id="postMedia" type="url" placeholder="https://..."></div>
+    <div><label>মিডিয়ার ধরন</label><select id="postMediaType"><option value="image">ছবি</option><option value="video">ভিডিও</option></select></div>
+   </div>
+   <button class="primary" style="margin-top:10px" onclick="createPost()">পোস্ট প্রকাশ করুন</button>
+   <p class="small muted">এই সংস্করণে Firebase Storage ব্যবহার করা হয়নি। মিডিয়া দেখাতে সরাসরি HTTPS লিংক দিন।</p><p class="small muted">ডেটা-পাথগুলো Prince World-এর পরবর্তী Firebase Rules সংস্করণের জন্য সাজানো হয়েছে। Rules আপডেট না হওয়া পর্যন্ত কিছু ফিচারে permission error আসতে পারে।</p>
+  </div>
+  <div class="card"><h3 class="gold">নিউজ ফিড</h3><div id="feed"><p class="muted">পোস্ট লোড হচ্ছে...</p></div></div>
+ </section>
+
+ <section id="profile" class="section">
+  <div class="card"><h3 class="gold">আমার প্রোফাইল</h3>
+   <label>কভার ছবির HTTPS লিংক</label><input id="profileCover" type="url">
+   <label>প্রোফাইল ছবির HTTPS লিংক</label><input id="profilePhoto" type="url">
+   <label>নাম</label><input id="profileName">
+   <label>দেশ</label><input id="profileCountry">
+   <label>শহর</label><input id="profileCity">
+   <label>পেশা</label><input id="profileProfession">
+   <label>আমার সম্পর্কে</label><textarea id="profileBio"></textarea>
+   <button class="primary" onclick="saveProfile()">প্রোফাইল সংরক্ষণ</button>
+  </div>
+  <div class="card"><h3 class="gold">আমার পোস্ট</h3><div id="myPosts"></div></div>
+ </section>
+
+ <section id="people" class="section">
+  <div class="card"><h3 class="gold">মানুষ খুঁজুন</h3><input id="peopleSearch" placeholder="নাম/দেশ দিয়ে খুঁজুন" oninput="renderPeople()"><div id="peopleList"></div></div>
+ </section>
+
+ <section id="jobs" class="section">
+  <div class="card"><h3 class="gold">চাকরির সুযোগ</h3><div class="tabs"><button class="active" id="localJobsTab" onclick="jobMode('LOCAL')">LOCAL</button><button id="worldJobsTab" onclick="jobMode('WORLD')">WORLD</button></div>
+   <p class="small muted">LOCAL-এ কাছাকাছি এলাকার চাকরি আগে দেখানোর জন্য প্রোফাইলে দেশ ও শহর পূরণ করুন। সুনির্দিষ্ট GPS ব্যবহার করা হচ্ছে না।</p>
+  </div>
+  <div class="card"><h3 class="gold">চাকরি পোস্ট করুন</h3>
+   <label>চাকরির পদ</label><input id="jobTitle" placeholder="যেমন: Sales Executive">
+   <div class="grid"><div><label>কোম্পানি</label><input id="jobCompany"></div><div><label>দেশ</label><input id="jobCountry"></div><div><label>শহর</label><input id="jobCity"></div><div><label>বেতন</label><input id="jobSalary"></div></div>
+   <label>বিস্তারিত ও যোগ্যতা</label><textarea id="jobDescription"></textarea>
+   <label>আবেদনের যোগাযোগ/লিংক</label><input id="jobContact" placeholder="ইমেইল বা HTTPS লিংক">
+   <button class="primary" onclick="createJob()">চাকরি প্রকাশ</button>
+  </div>
+  <div class="card"><h3 class="gold">চাকরির তালিকা</h3><div id="jobList"></div></div>
+  <div class="card"><h3 class="gold">আমার আবেদন</h3><div id="myApplications"></div></div>
+ </section>
+
+ <section id="stories" class="section">
+  <div class="card"><h3 class="gold">স্টোরি যোগ করুন</h3><label>লেখা অথবা ছবি/ভিডিওর HTTPS লিংক</label><textarea id="storyText"></textarea><label>মিডিয়া লিংক (ঐচ্ছিক)</label><input id="storyMedia" type="url"><button class="primary" onclick="createStory()">স্টোরি প্রকাশ (২৪ ঘণ্টা)</button></div>
+  <div class="card"><h3 class="gold">সাম্প্রতিক স্টোরি</h3><div id="storyList" class="storystrip"></div></div>
+ </section>
+
+ <section id="messages" class="section">
+  <div class="card"><h3 class="gold">মেসেঞ্জার</h3><p class="small muted">যার সঙ্গে কথা বলতে চান তার UID দিন। অন্য ব্যবহারকারীর UID তার প্রোফাইল থেকে পাওয়া যাবে।</p><label>ব্যবহারকারীর UID</label><input id="chatTarget" placeholder="ব্যবহারকারীর UID"><button class="primary" onclick="openChat()">চ্যাট খুলুন</button></div>
+  <div id="chatPanel" class="card hidden"><h3 id="chatTitle" class="gold">চ্যাট</h3><div id="chatMessages"></div><div class="row"><input id="messageText" placeholder="মেসেজ লিখুন"><button class="primary fit" onclick="sendMessage()">পাঠান</button></div></div>
+ </section>
+
+ <section id="communities" class="section">
+  <div class="grid">
+   <div class="card"><h3 class="gold">গ্রুপ তৈরি</h3><label>গ্রুপের নাম</label><input id="groupName"><label>বর্ণনা</label><textarea id="groupAbout"></textarea><button class="primary" onclick="createCommunity('groups')">গ্রুপ তৈরি</button><div id="groupList"></div></div>
+   <div class="card"><h3 class="gold">পেজ তৈরি</h3><label>পেজের নাম</label><input id="pageName"><label>বর্ণনা</label><textarea id="pageAbout"></textarea><button class="primary" onclick="createCommunity('pages')">পেজ তৈরি</button><div id="pageList"></div></div>
+  </div>
+ </section>
+
+ <section id="boost" class="section">
+  <div class="card"><h3 class="gold">পোস্ট বুস্টের আবেদন</h3><label>আপনার পোস্ট ID</label><input id="boostPostId" placeholder="পোস্টের ID"><div class="grid"><div><label>প্যাকেজ/সময়</label><select id="boostPlan"><option value="7 days">৭ দিন</option><option value="15 days">১৫ দিন</option><option value="30 days">৩০ দিন</option></select></div><div><label>পেমেন্ট মাধ্যম</label><select id="payMethod"><option>bKash</option><option>Nagad</option><option>Bank</option></select></div></div>
+   <label>ট্রানজেকশন ID</label><input id="transactionId" placeholder="পেমেন্টের TrxID"><label>রসিদ/স্ক্রিনশটের HTTPS লিংক (ঐচ্ছিক)</label><input id="receiptUrl" type="url"><button class="primary" onclick="requestBoost()">বুস্টের আবেদন পাঠান</button>
+   <p class="small muted">পেমেন্ট আপনারা নির্ধারিত অফিসিয়াল নম্বরে নিজে পাঠাবেন। এই পেজ টাকা গ্রহণ বা স্বয়ংক্রিয় যাচাই করে না।</p>
+  </div><div class="card"><h3 class="gold">আমার বুস্ট আবেদন</h3><div id="myBoosts"></div></div>
+ </section>
+
+ <section id="admin" class="section">
+  <div class="card"><h2 class="gold">সুপার অ্যাডমিন কন্ট্রোল</h2><p class="muted">শুধু নির্ধারিত Super Admin UID এই অংশ ব্যবহার করতে পারবেন।</p><div id="adminRequests"></div></div>
+  <div class="card"><h3 class="gold">ফ্রি বুস্ট দিন</h3><label>পোস্ট ID</label><input id="freeBoostPost"><div class="grid"><div><label>সময় (দিন)</label><input id="freeBoostDays" type="number" min="1" value="7"></div><div><label>বুস্ট লেভেল/পরিমাণ</label><input id="freeBoostLevel" placeholder="যেমন: Gold"></div></div><button class="primary" onclick="grantFreeBoost()">ফ্রি বুস্ট চালু</button><div id="activeBoosts"></div></div>
+ </section>
 </section>
+<div class="footer">Prince World · Original globe identity · Use responsibly and follow local laws</div>
+</main>
+<div id="modalRoot"></div>
 
-</div>
-
-<nav>
-<a href="#">🏠 Home</a>
-<a href="#pw-main">💼 Jobs</a>
-<a href="#feed">📰 Feed</a>
-</nav>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig = {
- apiKey: "AIzaSyDh1JUYEpXOU13ekS6Jb1BmSewsUrWamiA",
- authDomain: "prince-world-bafc9.firebaseapp.com",
- databaseURL: "https://prince-world-bafc9-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId: "prince-world-bafc9",
- storageBucket: "prince-world-bafc9.firebasestorage.app",
- messagingSenderId: "855733444841",
- appId: "1:855733444841:web:756acc925b39f800ead078",
- measurementId: "G-SKNYRC4P3Q"
+'use strict';
+const firebaseConfig={
+ apiKey:"AIzaSyDh1JUYEpXOU13ekS6Jb1BmSewsUrWamiA",
+ authDomain:"prince-world-bafc9.firebaseapp.com",
+ databaseURL:"https://prince-world-bafc9-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"prince-world-bafc9",
+ storageBucket:"prince-world-bafc9.firebasestorage.app",
+ messagingSenderId:"855733444841",
+ appId:"1:855733444841:web:756acc925b39f800ead078",
+ measurementId:"G-SKNYRC4P3Q"
 };
-
+const SUPER_ADMIN_UID='iXpuJR3yOKfBO4ibmjNQ0D4cz8B3';
 firebase.initializeApp(firebaseConfig);
-
-const auth=firebase.auth();
-const db=firebase.database();
-
-const SUPER_ADMIN="iXpuJR3yOKfBO4ibmjNQ0D4cz8B3";
-
-let currentUser=null;
-let isAdmin=false;
-let pwMode="local";
-let pwLat=null;
-let pwLng=null;
-let allJobs={};
-let allPosts={};
-let allBoosts={};
-let allLikes={};
-let allComments={};
-
-// ACCOUNT
-window.registerUser=async function(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
-
- if(!email||password.length<6){
-  alert("সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন");
-  return;
- }
-
- try{
-  await auth.createUserWithEmailAndPassword(email,password);
-  alert("অ্যাকাউন্ট তৈরি হয়েছে!");
- }catch(e){alert(e.message);}
-};
-
-window.loginUser=async function(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
-
- try{
-  await auth.signInWithEmailAndPassword(email,password);
-  alert("লগইন সফল!");
- }catch(e){alert(e.message);}
-};
-
-window.logoutUser=async function(){
- await auth.signOut();
- alert("লগআউট হয়েছে");
-};
-
-// AUTH
-auth.onAuthStateChanged(async user=>{
- currentUser=user;
- isAdmin=false;
-
- if(user){
-  document.getElementById("authStatus").textContent="লগইন: "+user.email;
-  document.getElementById("logoutBtn").classList.remove("hidden");
-
-  try{
-   const snap=await db.ref("admins/"+user.uid).once("value");
-   isAdmin=user.uid===SUPER_ADMIN||snap.val()===true;
-  }catch(e){
-   isAdmin=user.uid===SUPER_ADMIN;
-  }
-
-  document.getElementById("adminPanel").classList.toggle("hidden",!isAdmin);
-
-  listenJobs();
-  listenPosts();
-  listenBoosts();
-  listenLikes();
-  listenComments();
-
-  if(isAdmin) listenRequests();
-
- }else{
-  document.getElementById("authStatus").textContent="আপনি লগইন করেননি।";
-  document.getElementById("logoutBtn").classList.add("hidden");
-  document.getElementById("adminPanel").classList.add("hidden");
-
-  allJobs={};
-  allPosts={};
-  allBoosts={};
-  allLikes={};
-  allComments={};
-
-  document.getElementById("pw-jobs").textContent="চাকরি দেখতে লগইন করুন।";
-  document.getElementById("feed").textContent="পোস্ট দেখতে লগইন করুন।";
- }
-});
-
-// MODE
-window.pwShow=function(mode){
- pwMode=mode;
- document.getElementById("pw-heading").textContent=
- mode==="local"?"🏠 LOCAL JOB":"🌍 WORLD JOB";
-
- document.getElementById("pw-recruit-box").classList.toggle("hidden",mode!=="world");
- document.getElementById("pw-list-heading").textContent=
- mode==="local"?"📍 কাছের কাজগুলো":"🌍 আন্তর্জাতিক চাকরি";
-
- renderJobs();
-};
-
-// DATABASE
-function listenJobs(){
- db.ref("jobs").on("value",s=>{
-  allJobs=s.val()||{};
-  renderJobs();
- },e=>alert("Jobs: "+e.message));
-}
-
-function listenPosts(){
- db.ref("posts").on("value",s=>{
-  allPosts=s.val()||{};
-  renderPosts();
- },e=>alert("Posts: "+e.message));
-}
-
-function listenBoosts(){
- db.ref("boosts").on("value",s=>{
-  allBoosts=s.val()||{};
-  renderJobs();
-  renderPosts();
- });
-}
-
-// LIKE DATABASE
-function listenLikes(){
- db.ref("likes").on("value",s=>{
-  allLikes=s.val()||{};
-  renderPosts();
- },e=>alert("Likes: "+e.message));
-}
-
-// COMMENT DATABASE
-function listenComments(){
- db.ref("comments").on("value",s=>{
-  allComments=s.val()||{};
-  renderPosts();
- },e=>alert("Comments: "+e.message));
-}
-
-// JOB POST
-window.pwPost=async function(){
- if(!currentUser){alert("আগে লগইন করুন");return;}
-
- const title=document.getElementById("pw-title").value.trim();
- const description=document.getElementById("pw-description").value.trim();
- const country=document.getElementById("pw-country").value.trim();
- const city=document.getElementById("pw-city").value.trim();
- const pay=document.getElementById("pw-pay").value.trim();
- const recruit=document.getElementById("pw-recruit").value.trim();
-
- if(!title||!description||!country||!pay){
-  alert("কাজের নাম, বিবরণ, দেশ ও বেতন পূরণ করুন");
-  return;
- }
-
- if(pwMode==="world"&&!recruit){
-  alert("কর্মী কোন দেশ থেকে চান লিখুন");
-  return;
- }
-
- try{
-  await db.ref("jobs").push().set({
-   uid:currentUser.uid,
-   email:currentUser.email,
-   mode:pwMode,
-   title,description,country,city,pay,
-   recruit:pwMode==="world"?recruit:"",
-   lat:pwLat,lng:pwLng,
-   date:new Date().toISOString()
-  });
-
-  ["pw-title","pw-description","pw-country","pw-city","pw-pay","pw-recruit"]
-  .forEach(id=>document.getElementById(id).value="");
-
-  alert("চাকরির পোস্ট হয়েছে!");
- }catch(e){alert(e.message);}
-};
-
-// BOOST CHECK
-function activeBoost(type,id){
- const b=allBoosts[type+"_"+id];
- return !!(b&&b.active===true&&Number(b.endAt)>Date.now());
-}
-
-// BOOST REQUEST
-window.requestBoost=async function(type,id,title){
- if(!currentUser){alert("আগে লগইন করুন");return;}
-
- const days=prompt("বুস্টের মেয়াদ লিখুন: 7, 15 অথবা 30 দিন");
- if(!["7","15","30"].includes(days))return;
-
- const method=prompt("পেমেন্ট মাধ্যম: Bkash / Nagad / Bank");
- if(!method||!method.trim())return;
-
- const trx=prompt("Transaction ID / Reference লিখুন");
- if(!trx||!trx.trim())return;
-
- try{
-  await db.ref("boostRequests").push().set({
-   uid:currentUser.uid,
-   email:currentUser.email,
-   contentType:type,
-   contentId:id,
-   contentTitle:title,
-   packageDays:Number(days),
-   paymentMethod:method.trim(),
-   transactionId:trx.trim(),
-   status:"pending",
-   createdAt:Date.now()
-  });
-
-  alert("বুস্ট আবেদন জমা হয়েছে। পেমেন্ট যাচাইয়ের পর অ্যাডমিন অনুমোদন করবেন।");
- }catch(e){alert("আবেদন হয়নি: "+e.message);}
-};
-
-// JOB DISPLAY
-function renderJobs(){
- const list=document.getElementById("pw-jobs");
- list.innerHTML="";
-
- if(!currentUser){list.textContent="লগইন করুন";return;}
-
- let jobs=Object.entries(allJobs)
- .filter(([id,j])=>j&&j.mode===pwMode);
-
- jobs.sort((a,b)=>Number(activeBoost("job",b[0]))-Number(activeBoost("job",a[0])));
-
- if(pwMode==="local"&&pwLat!==null){
-  jobs.sort((a,b)=>{
-   const boost=Number(activeBoost("job",b[0]))-Number(activeBoost("job",a[0]));
-   if(boost)return boost;
-   const da=a[1].lat==null?Infinity:distance(pwLat,pwLng,a[1].lat,a[1].lng);
-   const dbb=b[1].lat==null?Infinity:distance(pwLat,pwLng,b[1].lat,b[1].lng);
-   return da-dbb;
-  });
- }
-
- if(!jobs.length){list.textContent="এখনো কোনো কাজ পোস্ট হয়নি।";return;}
-
- jobs.forEach(([id,j])=>{
-  const card=document.createElement("div");
-  card.className="pw-card";
-
-  if(activeBoost("job",id)){
-   const badge=document.createElement("span");
-   badge.className="boost-label";
-   badge.textContent="⭐ BOOSTED JOB";
-   card.append(badge);
-  }
-
-  const h=document.createElement("h3");
-  h.textContent=j.title||"";
-  const d=document.createElement("p");
-  d.textContent=j.description||"";
-  const details=document.createElement("p");
-  details.textContent="📍 "+(j.city||"")+" "+(j.country||"")+" | 💰 "+(j.pay||"");
-  card.append(h,d,details);
-
-  if(j.mode==="world"){
-   const r=document.createElement("p");
-   r.textContent="🌐 কর্মী প্রয়োজন: "+(j.recruit||"");
-   card.append(r);
-  }
-
-  const interest=document.createElement("button");
-  interest.className="full";
-  interest.textContent="আমি কাজটি করতে আগ্রহী";
-  interest.onclick=()=>alert("যোগাযোগ ব্যবস্থা পরবর্তী ধাপে যুক্ত হবে।");
-  card.append(interest);
-
-  if(j.uid===currentUser.uid||isAdmin){
-   const b=document.createElement("button");
-   b.className="full gold";
-   b.textContent="🚀 চাকরি Boost করুন";
-   b.onclick=()=>requestBoost("job",id,j.title);
-   card.append(b);
-  }
-
-  list.append(card);
- });
-}
-
-// SOCIAL POST
-window.addPost=async function(){
- if(!currentUser){alert("আগে লগইন করুন");return;}
-
- const input=document.getElementById("postText");
- const value=input.value.trim();
- if(!value){alert("আগে কিছু লিখুন");return;}
-
- try{
-  await db.ref("posts").push().set({
-   uid:currentUser.uid,
-   email:currentUser.email,
-   text:value,
-   date:new Date().toISOString()
-  });
-  input.value="";
-  alert("পোস্ট প্রকাশ হয়েছে!");
- }catch(e){alert(e.message);}
-};
-
-// LIKE / UNLIKE
-window.toggleLike=async function(id){
- if(!currentUser){
-  alert("আগে লগইন করুন");
-  return;
- }
-
- const ref=db.ref("likes/"+id+"/"+currentUser.uid);
-
- try{
-  const snap=await ref.once("value");
-
-  if(snap.exists()){
-   await ref.remove();
-  }else{
-   await ref.set(true);
-  }
- }catch(e){
-  alert("Like করা যায়নি: "+e.message);
- }
-};
-
-// ADD COMMENT
-window.addComment=async function(id){
- if(!currentUser){
-  alert("আগে লগইন করুন");
-  return;
- }
-
- const input=document.getElementById("comment-"+id);
- const value=input.value.trim();
-
- if(!value){
-  alert("মন্তব্য লিখুন");
-  return;
- }
-
- if(value.length>1000){
-  alert("মন্তব্য ১০০০ অক্ষরের মধ্যে লিখুন");
-  return;
- }
-
- try{
-  await db.ref("comments/"+id).push().set({
-   uid:currentUser.uid,
-   email:currentUser.email,
-   text:value,
-   date:new Date().toISOString()
-  });
-
-  input.value="";
- }catch(e){
-  alert("মন্তব্য করা যায়নি: "+e.message);
- }
-};
-
-// SOCIAL FEED
-function renderPosts(){
- const feed=document.getElementById("feed");
- feed.innerHTML="";
-
- const posts=Object.entries(allPosts)
- .filter(([id,p])=>p&&p.uid)
- .sort((a,b)=>Number(activeBoost("post",b[0]))-Number(activeBoost("post",a[0])));
-
- if(!posts.length){feed.textContent="এখনো কোনো পোস্ট নেই।";return;}
-
- posts.forEach(([id,p])=>{
-  const card=document.createElement("div");
-  card.className="post";
-
-  if(activeBoost("post",id)){
-   const badge=document.createElement("span");
-   badge.className="boost-label";
-   badge.textContent="⭐ BOOSTED POST";
-   card.append(badge);
-  }
-
-  const h=document.createElement("h4");
-  h.textContent="🌍 "+(p.email||"Prince World");
-
-  const content=document.createElement("p");
-  content.textContent=p.text||"";
-
-  const date=document.createElement("small");
-  date.textContent=p.date||"";
-
-  card.append(h,content,date);
-
-  // LIKE BUTTON
-  const likes=allLikes[id]||{};
-  const likeCount=Object.keys(likes).length;
-  const liked=!!(currentUser&&likes[currentUser.uid]);
-
-  const likeBtn=document.createElement("button");
-  likeBtn.className="full like-button"+(liked?" liked":"");
-  likeBtn.textContent=(liked?"❤️":"👍")+" Like ("+likeCount+")";
-  likeBtn.onclick=()=>toggleLike(id);
-  card.append(likeBtn);
-
-  // COMMENT HEADING
-  const commentTitle=document.createElement("h4");
-  commentTitle.textContent="💬 মন্তব্য ("+
-   Object.keys(allComments[id]||{}).length+")";
-  card.append(commentTitle);
-
-  // SHOW COMMENTS
-  const comments=allComments[id]||{};
-
-  Object.entries(comments).forEach(([commentId,c])=>{
-   if(!c)return;
-
-   const commentBox=document.createElement("div");
-   commentBox.className="comment-box";
-
-   const name=document.createElement("strong");
-   name.textContent=c.email||"ব্যবহারকারী";
-
-   const commentText=document.createElement("p");
-   commentText.textContent=c.text||"";
-
-   const commentDate=document.createElement("small");
-   commentDate.textContent=c.date||"";
-
-   commentBox.append(name,commentText,commentDate);
-   card.append(commentBox);
-  });
-
-  // COMMENT INPUT
-  const commentInput=document.createElement("input");
-  commentInput.id="comment-"+id;
-  commentInput.placeholder="মন্তব্য লিখুন...";
-  card.append(commentInput);
-
-  const commentBtn=document.createElement("button");
-  commentBtn.className="full green";
-  commentBtn.textContent="মন্তব্য প্রকাশ করুন";
-  commentBtn.onclick=()=>addComment(id);
-  card.append(commentBtn);
-
-  if(p.uid===currentUser.uid||isAdmin){
-   const b=document.createElement("button");
-   b.className="full gold";
-   b.textContent="🚀 পোস্ট Boost করুন";
-   b.onclick=()=>requestBoost("post",id,p.text);
-   card.append(b);
-  }
-
-  feed.append(card);
- });
-}
-
-// DISTANCE
-function distance(a,b,c,d){
- const R=6371;
- const rad=x=>x*Math.PI/180;
- const x=rad(c-a),y=rad(d-b);
- const h=Math.sin(x/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;
- return 2*R*Math.asin(Math.sqrt(h));
-}
-
-// LOCATION
-if(navigator.geolocation){
- navigator.geolocation.getCurrentPosition(pos=>{
-  pwLat=pos.coords.latitude;
-  pwLng=pos.coords.longitude;
-  document.getElementById("pw-location-status").textContent="অবস্থান পাওয়া গেছে।";
-  renderJobs();
- },()=>{
-  document.getElementById("pw-location-status").textContent="অবস্থান পাওয়া যায়নি।";
- });
-}
-
-// ADMIN REQUESTS
-function listenRequests(){
- db.ref("boostRequests").on("value",s=>{
-  renderRequests(s.val()||{});
- });
-}
-
-function renderRequests(requests){
- const box=document.getElementById("adminRequests");
- box.innerHTML="";
-
- const pending=Object.entries(requests).filter(([id,r])=>r&&r.status==="pending");
-
- if(!pending.length){box.textContent="কোনো অপেক্ষমাণ আবেদন নেই।";return;}
-
- pending.forEach(([id,r])=>{
-  const card=document.createElement("div");
-  card.className="pw-card";
-
-  const info=document.createElement("p");
-  info.style.whiteSpace="pre-line";
-  info.textContent=
-   "ব্যবহারকারী: "+r.email+
-   "\nপোস্ট: "+(r.contentTitle||"")+
-   "\nধরন: "+r.contentType+
-   "\nমেয়াদ: "+r.packageDays+" দিন"+
-   "\nপেমেন্ট: "+r.paymentMethod+
-   "\nTransaction ID: "+r.transactionId;
-
-  const approve=document.createElement("button");
-  approve.className="full green";
-  approve.textContent="পেমেন্ট যাচাই করে অনুমোদন";
-  approve.onclick=()=>approveBoost(id,r);
-
-  const reject=document.createElement("button");
-  reject.className="full red";
-  reject.textContent="বাতিল";
-  reject.onclick=()=>rejectBoost(id);
-
-  card.append(info,approve,reject);
-  box.append(card);
- });
-}
-
-// APPROVE
-window.approveBoost=async function(id,r){
- if(!currentUser||!isAdmin){alert("শুধু অ্যাডমিন পারবেন");return;}
- if(!confirm("পেমেন্ট যাচাই করেছেন?"))return;
-
- const start=Date.now();
- const key=r.contentType+"_"+r.contentId;
-
- try{
-  await db.ref("boosts/"+key).set({
-   uid:r.uid,
-   contentType:r.contentType,
-   contentId:r.contentId,
-   active:true,
-   packageDays:r.packageDays,
-   startAt:start,
-   endAt:start+r.packageDays*86400000,
-   requestId:id
-  });
-
-  await db.ref("boostRequests/"+id).update({
-   status:"approved",
-   approvedAt:start
-  });
-
-  alert("Boost চালু হয়েছে!");
- }catch(e){alert(e.message);}
-};
-
-// REJECT
-window.rejectBoost=async function(id){
- if(!currentUser||!isAdmin)return;
- if(!confirm("আবেদন বাতিল করবেন?"))return;
-
- try{
-  await db.ref("boostRequests/"+id).update({
-   status:"rejected",
-   rejectedAt:Date.now()
-  });
-  alert("আবেদন বাতিল হয়েছে");
- }catch(e){alert(e.message);}
-};
-
+const auth=firebase.auth(), db=firebase.database();
+let currentUser=null, currentProfile={}, authKind='login', currentJobMode='LOCAL', activeChat=null, chatListener=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=id=>$(id).value.trim();
+const isAdmin=()=>!!currentUser&&currentUser.uid===SUPER_ADMIN_UID;
+const avatar=(p)=>p?.photo||'https://www.gravatar.com/avatar/?d=mp&s=96';
+const timeText=t=>t?new Date(t).toLocaleString('bn-BD'):'';
+async function copyText(text){try{await navigator.clipboard.writeText(String(text));toast('কপি হয়েছে')}catch(e){prompt('কপি করার জন্য নিচের ID নির্বাচন করুন',String(text))}}
+function toast(msg,error=false){const n=document.createElement('div');n.className='notice '+(error?'error':'success');n.textContent=msg;document.querySelector('main').prepend(n);setTimeout(()=>n.remove(),4500)}
+function show(id){$(id).classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}
+function authMode(mode){authKind=mode;$('loginTab').classList.toggle('active',mode==='login');$('registerTab').classList.toggle('active',mode==='register');$('registerFields').classList.toggle('hidden',mode!=='register');$('authMessage').classList.add('hidden')}
+async function submitAuth(){const email=val('authEmail'),password=val('authPassword');if(!email||!password)return toast('ইমেইল ও পাসওয়ার্ড দিন',true);try{if(authKind==='register'){const cred=await auth.createUserWithEmailAndPassword(email,password);await cred.user.updateProfile({displayName:val('regName')});const newProfile={uid:cred.user.uid,name:val('regName')||email.split('@')[0],country:val('regCountry'),createdAt:Date.now(),photo:'',cover:'',bio:'',city:'',profession:''};await db.ref().update({['profiles/'+cred.user.uid]:newProfile,['publicProfiles/'+cred.user.uid]:newProfile})}else await auth.signInWithEmailAndPassword(email,password)}catch(e){toast(friendlyError(e),true)}}
+async function resetPassword(){const email=val('authEmail');if(!email)return toast('আগে ইমেইল লিখুন',true);try{await auth.sendPasswordResetEmail(email);toast('পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে')}catch(e){toast(friendlyError(e),true)}}
+async function logout(){if(chatListener&&activeChat)db.ref('messages/'+activeChat+'/items').off('child_added',chatListener);await auth.signOut()}
+function friendlyError(e){return ({'auth/email-already-in-use':'এই ইমেইলে অ্যাকাউন্ট আছে','auth/invalid-email':'ইমেইল ঠিক নয়','auth/weak-password':'পাসওয়ার্ড অন্তত ৬ অক্ষরের দিন','auth/user-not-found':'অ্যাকাউন্ট পাওয়া যায়নি','auth/wrong-password':'পাসওয়ার্ড ভুল','auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড ভুল','PERMISSION_DENIED':'Firebase Rules অনুমতি দেয়নি। Rules ও ডেটা-পাথ মিলাতে হবে।'})[e.code]||e.message||'সমস্যা হয়েছে'}
+auth.onAuthStateChanged(async user=>{currentUser=user;if(!user){hide('appView');show('authView');hide('logoutBtn');$('who').textContent='';return}hide('authView');show('appView');show('logoutBtn');$('who').textContent=user.email||'';if(isAdmin())show('adminTab');else hide('adminTab');await loadProfile();startAppListeners()});
+async function loadProfile(){const s=await db.ref('profiles/'+currentUser.uid).once('value');currentProfile=s.val()||{uid:currentUser.uid,name:currentUser.displayName||currentUser.email};$('profileName').value=currentProfile.name||'';$('profileCountry').value=currentProfile.country||'';$('profileCity').value=currentProfile.city||'';$('profileProfession').value=currentProfile.profession||'';$('profileBio').value=currentProfile.bio||'';$('profilePhoto').value=currentProfile.photo||'';$('profileCover').value=currentProfile.cover||'';$('jobCountry').value=currentProfile.country||'';$('jobCity').value=currentProfile.city||''}
+async function saveProfile(){const p={uid:currentUser.uid,name:val('profileName'),country:val('profileCountry'),city:val('profileCity'),profession:val('profileProfession'),bio:val('profileBio'),photo:val('profilePhoto'),cover:val('profileCover'),updatedAt:Date.now()};try{await db.ref().update({['profiles/'+currentUser.uid]:p,['publicProfiles/'+currentUser.uid]:p});currentProfile={...currentProfile,...p};toast('প্রোফাইল সংরক্ষিত');renderMyPosts();renderPeople()}catch(e){toast(friendlyError(e),true)}}
+document.querySelectorAll('#mainTabs button[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#mainTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(b.dataset.tab).classList.add('active');refreshSection(b.dataset.tab)}));
+function refreshSection(t){({home:renderFeed,profile:renderMyPosts,people:renderPeople,jobs:renderJobs,stories:renderStories,communities:renderCommunities,boost:renderMyBoosts,admin:loadAdmin})[t]?.()}
+function startAppListeners(){renderFeed();renderJobs();renderStories();renderPeople();renderCommunities();renderMyPosts();renderMyBoosts();if(isAdmin())loadAdmin()}
+async function getProfiles(){const s=await db.ref('publicProfiles').once('value');return Object.values(s.val()||{})}
+async function profileOf(uid){if(uid===currentUser.uid)return currentProfile;const s=await db.ref('publicProfiles/'+uid).once('value');return s.val()||{uid,name:'Prince World user'}}
+async function createPost(){const text=val('postText'),media=val('postMedia'),type=val('postMediaType');if(!text&&!media)return toast('লেখা বা মিডিয়া লিংক দিন',true);if(media&&!/^https:\/\//i.test(media))return toast('মিডিয়া লিংক HTTPS হতে হবে',true);const ref=db.ref('posts').push();try{await ref.set({uid:currentUser.uid,text,media,mediaType:type,createdAt:Date.now(),boosted:false});$('postText').value='';$('postMedia').value='';toast('পোস্ট প্রকাশিত');renderFeed()}catch(e){toast(friendlyError(e),true)}}
+async function renderFeed(){const box=$('feed');try{const s=await db.ref('posts').limitToLast(100).once('value'),posts=Object.entries(s.val()||{}).map(([id,p])=>({id,...p})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));if(!posts.length){box.innerHTML='<p class="muted">এখনো কোনো পোস্ট নেই। প্রথম পোস্টটি আপনি করুন।</p>';return}box.innerHTML='';for(const p of posts){const prof=await profileOf(p.uid),likes=(await db.ref('likes/'+p.id).once('value')).val()||{},comments=(await db.ref('comments/'+p.id).once('value')).val()||{};const el=document.createElement('article');el.className='card';el.innerHTML=`<div class="posthead"><img class="avatar" src="${esc(avatar(prof))}" onerror="this.src='https://www.gravatar.com/avatar/?d=mp'"><div><b>${esc(prof.name||'Member')}</b><div class="small muted">${esc(prof.country||'')} · ${timeText(p.createdAt)}</div></div><span class="pill">${p.boosted?'BOOSTED':'POST'}</span></div><div class="small muted">Post ID: ${esc(p.id)} <button class="fit" onclick="copyText('${p.id}')">ID কপি</button></div><div class="postbody">${esc(p.text||'')}</div>${p.media? (p.mediaType==='video'?`<video class="postmedia" controls src="${esc(p.media)}"></video>`:`<img class="postmedia" src="${esc(p.media)}" loading="lazy">`):''}<div class="actions"><button onclick="toggleLike('${p.id}')">♥ ${Object.keys(likes).length} পছন্দ</button><button onclick="sharePost('${p.id}')">শেয়ার</button><button onclick="reportItem('post','${p.id}')">রিপোর্ট</button>${(p.uid===currentUser.uid||isAdmin())?`<button class="danger" onclick="deleteOwned('posts','${p.id}','${p.uid}')">মুছুন</button>`:''}</div><div class="small muted">${Object.keys(comments).length} মন্তব্য</div><div>${Object.entries(comments).slice(-4).map(([id,c])=>`<div class="comment"><b>${esc(c.name||'Member')}</b>: ${esc(c.text)}</div>`).join('')}</div><div class="row"><input id="c_${p.id}" placeholder="মন্তব্য লিখুন"><button class="fit" onclick="addComment('${p.id}')">পাঠান</button></div>`;box.appendChild(el)}}catch(e){box.innerHTML='<p class="error">ফিড লোড হয়নি: '+esc(friendlyError(e))+'</p>'}}
+async function toggleLike(id){const r=db.ref(`likes/${id}/${currentUser.uid}`),s=await r.once('value');try{if(s.exists())await r.remove();else await r.set(true);renderFeed()}catch(e){toast(friendlyError(e),true)}}
+async function addComment(id){const input=$('c_'+id),text=input.value.trim();if(!text)return;try{await db.ref('comments/'+id).push().set({uid:currentUser.uid,name:currentProfile.name||currentUser.email,text,createdAt:Date.now()});renderFeed()}catch(e){toast(friendlyError(e),true)}}
+async function sharePost(id){const url=location.href.split('#')[0]+'#post-'+id;try{if(navigator.share)await navigator.share({title:'Prince World post',url});else{await navigator.clipboard.writeText(url);toast('লিংক কপি হয়েছে')}}catch(e){}}
+async function deleteOwned(path,id,owner){if(owner!==currentUser.uid&&!isAdmin())return toast('অনুমতি নেই',true);if(!confirm('এটি মুছে ফেলবেন?'))return;try{await db.ref(path+'/'+id).remove();toast('মুছে ফেলা হয়েছে');renderFeed();renderJobs()}catch(e){toast(friendlyError(e),true)}}
+async function renderMyPosts(){if(!currentUser)return;const s=await db.ref('posts').orderByChild('uid').equalTo(currentUser.uid).once('value'),arr=Object.entries(s.val()||{}).map(([id,p])=>({id,...p}));$('myPosts').innerHTML=arr.length?arr.map(p=>`<div class="comment">${esc(p.text||'মিডিয়া পোস্ট')} <span class="small muted">${timeText(p.createdAt)}</span></div>`).join(''):'<p class="muted">আপনার পোস্ট নেই</p>'}
+async function renderPeople(){if(!currentUser)return;const q=val('peopleSearch').toLowerCase();try{const profiles=await getProfiles();$('peopleList').innerHTML=profiles.filter(p=>p.uid!==currentUser.uid&&(`${p.name||''} ${p.country||''} ${p.city||''}`).toLowerCase().includes(q)).map(p=>`<div class="row comment"><img class="avatar" src="${esc(avatar(p))}"><div><b>${esc(p.name||'Member')}</b><div class="small muted">${esc(p.city||'')} ${esc(p.country||'')}</div><div class="small">${esc(p.profession||'')}</div></div><button class="fit" onclick="followUser('${p.uid}')">ফলো</button><button class="fit" onclick="startChatWith('${p.uid}')">মেসেজ</button></div>`).join('')||'<p class="muted">কোনো ব্যবহারকারী পাওয়া যায়নি</p>'}catch(e){$('peopleList').textContent=friendlyError(e)}}
+async function followUser(uid){try{const r=db.ref('follows/'+currentUser.uid+'/'+uid),s=await r.once('value');if(s.exists())await r.remove();else await r.set({createdAt:Date.now()});toast('ফলো তালিকা আপডেট হয়েছে')}catch(e){toast(friendlyError(e),true)}}
+function jobMode(m){currentJobMode=m;$('localJobsTab').classList.toggle('active',m==='LOCAL');$('worldJobsTab').classList.toggle('active',m==='WORLD');renderJobs()}
+async function createJob(){const title=val('jobTitle');if(!title)return toast('চাকরির পদ লিখুন',true);const data={uid:currentUser.uid,title,company:val('jobCompany'),country:val('jobCountry'),city:val('jobCity'),salary:val('jobSalary'),description:val('jobDescription'),contact:val('jobContact'),mode:currentJobMode,status:'active',createdAt:Date.now()};try{await db.ref('jobs').push().set(data);['jobTitle','jobCompany','jobSalary','jobDescription','jobContact'].forEach(id=>$(id).value='');toast('চাকরি প্রকাশিত');renderJobs()}catch(e){toast(friendlyError(e),true)}}
+async function renderJobs(){if(!currentUser)return;try{const s=await db.ref('jobs').once('value'),jobs=Object.entries(s.val()||{}).map(([id,j])=>({id,...j})).filter(j=>(j.mode||'LOCAL')===currentJobMode&&j.status!=='closed');if(currentJobMode==='LOCAL')jobs.sort((a,b)=>Number((b.country||'').toLowerCase()===(currentProfile.country||'').toLowerCase())-Number((a.country||'').toLowerCase()===(currentProfile.country||'').toLowerCase())||Number((b.city||'').toLowerCase()===(currentProfile.city||'').toLowerCase())-Number((a.city||'').toLowerCase()===(currentProfile.city||'').toLowerCase())||(b.createdAt||0)-(a.createdAt||0));else jobs.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));$('jobList').innerHTML=jobs.map(j=>`<div class="card"><h3>${esc(j.title)}</h3><p class="muted">${esc(j.company)} · ${esc(j.city)}, ${esc(j.country)}</p><p>${esc(j.description)}</p><p class="gold">${esc(j.salary||'বেতন আলোচনা সাপেক্ষে')}</p><p class="small muted">${esc(j.mode)} · ${timeText(j.createdAt)}</p><div class="actions"><button class="primary" onclick="applyJob('${j.id}')">আবেদন করুন</button>${j.uid===currentUser.uid||isAdmin()?`<button onclick="closeJob('${j.id}')">বন্ধ করুন</button>`:''}</div></div>`).join('')||'<p class="muted">এখন কোনো চাকরি নেই</p>';const mine=await db.ref('jobApplicationsByUser/'+currentUser.uid).once('value');$('myApplications').innerHTML=Object.values(mine.val()||{}).map(a=>`<div class="comment">${esc(a.jobTitle||a.jobId)} · ${esc(a.status||'জমা হয়েছে')}</div>`).join('')||'<p class="muted">আবেদন করেননি</p>'}catch(e){$('jobList').innerHTML='<p class="error">'+esc(friendlyError(e))+'</p>'}}
+async function applyJob(id){const msg=prompt('নিয়োগকর্তার জন্য সংক্ষিপ্ত বার্তা (ঐচ্ছিক)')||'';try{const j=(await db.ref('jobs/'+id).once('value')).val();const appId=db.ref('jobApplicationsByUser/'+currentUser.uid).push().key;const application={uid:currentUser.uid,jobId:id,jobTitle:j?.title||'',message:msg,status:'submitted',createdAt:Date.now()};await db.ref().update({['jobApplicationsByUser/'+currentUser.uid+'/'+appId]:application,['jobApplicationsByJob/'+id+'/'+appId]:application});toast('আবেদন জমা হয়েছে');renderJobs()}catch(e){toast(friendlyError(e),true)}}
+async function closeJob(id){try{await db.ref('jobs/'+id).update({status:'closed'});renderJobs()}catch(e){toast(friendlyError(e),true)}}
+async function createStory(){const text=val('storyText'),media=val('storyMedia');if(!text&&!media)return toast('স্টোরির লেখা বা লিংক দিন',true);if(media&&!/^https:\/\//i.test(media))return toast('HTTPS লিংক দিন',true);try{await db.ref('stories').push().set({uid:currentUser.uid,text,media,createdAt:Date.now(),expiresAt:Date.now()+86400000});$('storyText').value='';$('storyMedia').value='';toast('স্টোরি প্রকাশিত');renderStories()}catch(e){toast(friendlyError(e),true)}}
+async function renderStories(){if(!currentUser)return;try{const s=await db.ref('stories').once('value'),arr=Object.entries(s.val()||{}).map(([id,x])=>({id,...x})).filter(x=>(x.expiresAt||0)>Date.now()).sort((a,b)=>b.createdAt-a.createdAt);$('storyList').innerHTML=arr.map(x=>`<div class="story" onclick="viewStory('${x.id}')"><img src="${esc(avatar(currentProfile))}"><div class="small">${esc(x.text||'স্টোরি').slice(0,22)}</div></div>`).join('')||'<p class="muted">সাম্প্রতিক স্টোরি নেই</p>'}catch(e){$('storyList').textContent=friendlyError(e)}}
+async function viewStory(id){const x=(await db.ref('stories/'+id).once('value')).val();if(!x)return;alert((x.text||'')+(x.media?'\n'+x.media:''))}
+function chatId(a,b){return [a,b].sort().join('_')}
+async function startChatWith(uid){$('chatTarget').value=uid;document.querySelector('[data-tab="messages"]').click();await openChat()}
+async function openChat(){const other=val('chatTarget');if(!other||other===currentUser.uid)return toast('অন্য ব্যবহারকারীর UID দিন',true);const id=chatId(currentUser.uid,other),members={[currentUser.uid]:true,[other]:true};try{const meta=db.ref('messages/'+id+'/meta');const old=await meta.once('value');if(!old.exists())await meta.set({members,createdAt:Date.now()});else if(!old.val().members?.[currentUser.uid]||!old.val().members?.[other])return toast('এই চ্যাটে আপনার প্রবেশাধিকার নেই',true);activeChat=id;show('chatPanel');$('chatTitle').textContent='চ্যাট · '+other;listenChat()}catch(e){toast(friendlyError(e),true)}}
+function listenChat(){const r=db.ref('messages/'+activeChat+'/items');r.off();r.limitToLast(100).on('value',s=>{$('chatMessages').innerHTML=Object.values(s.val()||{}).map(m=>`<div class="comment"><b>${m.uid===currentUser.uid?'আপনি':'সদস্য'}</b>: ${esc(m.text)} <span class="small muted">${timeText(m.createdAt)}</span></div>`).join('')})}
+async function sendMessage(){const text=val('messageText');if(!activeChat||!text)return;try{await db.ref('messages/'+activeChat+'/items').push().set({uid:currentUser.uid,text,createdAt:Date.now()});$('messageText').value=''}catch(e){toast(friendlyError(e),true)}}
+async function createCommunity(path){const group=path==='groups',name=val(group?'groupName':'pageName'),about=val(group?'groupAbout':'pageAbout');if(!name)return toast('নাম লিখুন',true);try{await db.ref(path).push().set({uid:currentUser.uid,name,about,createdAt:Date.now(),members:{[currentUser.uid]:true}});toast('তৈরি হয়েছে');renderCommunities()}catch(e){toast(friendlyError(e),true)}}
+async function renderCommunities(){for(const path of ['groups','pages']){try{const s=await db.ref(path).limitToLast(50).once('value');$(path==='groups'?'groupList':'pageList').innerHTML=Object.entries(s.val()||{}).map(([id,x])=>`<div class="comment"><b>${esc(x.name)}</b><div class="small muted">${esc(x.about||'')}</div></div>`).join('')||'<p class="muted">এখনো কিছু নেই</p>'}catch(e){$(path==='groups'?'groupList':'pageList').textContent=friendlyError(e)}}}
+async function requestBoost(){const postId=val('boostPostId'),trx=val('transactionId');if(!postId||!trx)return toast('পোস্ট ID ও TrxID দিন',true);try{const post=(await db.ref('posts/'+postId).once('value')).val();if(!post||post.uid!==currentUser.uid)return toast('নিজের সঠিক পোস্ট ID দিন',true);const requestId=db.ref('boostRequestQueue').push().key;const request={uid:currentUser.uid,postId,plan:val('boostPlan'),method:val('payMethod'),transactionId:trx,receiptUrl:val('receiptUrl'),status:'pending',createdAt:Date.now()};await db.ref().update({['boostRequestsByUser/'+currentUser.uid+'/'+requestId]:request,['boostRequestQueue/'+requestId]:request});toast('বুস্ট আবেদন জমা হয়েছে');renderMyBoosts()}catch(e){toast(friendlyError(e),true)}}
+async function renderMyBoosts(){if(!currentUser)return;try{const s=await db.ref('boostRequestsByUser/'+currentUser.uid).once('value');$('myBoosts').innerHTML=Object.values(s.val()||{}).map(x=>`<div class="comment">Post: ${esc(x.postId)} · ${esc(x.status)} · ${esc(x.plan)}</div>`).join('')||'<p class="muted">আবেদন নেই</p>'}catch(e){$('myBoosts').textContent=friendlyError(e)}}
+async function loadAdmin(){if(!isAdmin())return;try{const s=await db.ref('boostRequestQueue').once('value'),arr=Object.entries(s.val()||{});$('adminRequests').innerHTML=arr.map(([id,x])=>`<div class="card"><b>Boost request</b><p class="small">UID: ${esc(x.uid)} · Post: ${esc(x.postId)}</p><p>${esc(x.method)} · TrxID: ${esc(x.transactionId)} · ${esc(x.plan)}</p><p>Status: ${esc(x.status)}</p>${x.status==='pending'?`<button class="primary" onclick="decideBoost('${id}',true)">পেমেন্ট যাচাই করে অনুমোদন</button> <button class="danger" onclick="decideBoost('${id}',false)">বাতিল</button>`:''}</div>`).join('')||'<p class="muted">কোনো আবেদন নেই</p>';const b=await db.ref('boosts').once('value');$('activeBoosts').innerHTML=Object.entries(b.val()||{}).map(([id,x])=>`<div class="comment">Post ${esc(id)} · ${esc(x.level||'')} · ${esc(x.endsAt?timeText(x.endsAt):'')} <button onclick="stopBoost('${id}')">বন্ধ</button></div>`).join('')}catch(e){$('adminRequests').innerHTML='<p class="error">'+esc(friendlyError(e))+'</p>'}}
+async function decideBoost(id,approve){if(!isAdmin())return;try{const req=(await db.ref('boostRequestQueue/'+id).once('value')).val();if(!req)return;if(approve){const days=parseInt((req.plan||'7').match(/\d+/)?.[0]||'7',10);await db.ref('boosts/'+req.postId).set({uid:req.uid,requestId:id,level:req.plan,startsAt:Date.now(),endsAt:Date.now()+days*86400000,free:false,active:true});await db.ref('posts/'+req.postId).update({boosted:true})}await db.ref().update({['boostRequestQueue/'+id+'/status']:approve?'approved':'rejected',['boostRequestQueue/'+id+'/reviewedAt']:Date.now(),['boostRequestQueue/'+id+'/reviewedBy']:currentUser.uid,['boostRequestsByUser/'+req.uid+'/'+id+'/status']:approve?'approved':'rejected',['boostRequestsByUser/'+req.uid+'/'+id+'/reviewedAt']:Date.now(),['boostRequestsByUser/'+req.uid+'/'+id+'/reviewedBy']:currentUser.uid});await db.ref('paymentRecords/'+id).set({uid:req.uid,postId:req.postId,method:req.method,transactionId:req.transactionId,status:approve?'approved':'rejected',createdAt:req.createdAt,reviewedAt:Date.now()});toast(approve?'অনুমোদিত; বুস্ট স্বয়ংক্রিয়ভাবে চালু হয়েছে':'আবেদন বাতিল');loadAdmin()}catch(e){toast(friendlyError(e),true)}}
+async function grantFreeBoost(){if(!isAdmin())return;const id=val('freeBoostPost'),days=Math.max(1,parseInt(val('freeBoostDays')||'7',10)),level=val('freeBoostLevel')||'Free';if(!id)return toast('পোস্ট ID দিন',true);try{const p=(await db.ref('posts/'+id).once('value')).val();if(!p)return toast('পোস্ট পাওয়া যায়নি',true);await db.ref('boosts/'+id).set({uid:p.uid,level,startsAt:Date.now(),endsAt:Date.now()+days*86400000,free:true,active:true,grantedBy:currentUser.uid});await db.ref('posts/'+id).update({boosted:true});toast('ফ্রি বুস্ট চালু হয়েছে');loadAdmin()}catch(e){toast(friendlyError(e),true)}}
+async function stopBoost(id){if(!isAdmin())return;try{await db.ref('boosts/'+id).update({active:false,stoppedAt:Date.now(),stoppedBy:currentUser.uid});await db.ref('posts/'+id).update({boosted:false});toast('বুস্ট বন্ধ হয়েছে');loadAdmin()}catch(e){toast(friendlyError(e),true)}}
+async function reportItem(type,id){const reason=prompt('রিপোর্টের কারণ লিখুন');if(!reason)return;try{await db.ref('reports').push().set({uid:currentUser.uid,type,itemId:id,reason,createdAt:Date.now(),status:'open'});toast('রিপোর্ট জমা হয়েছে')}catch(e){toast(friendlyError(e),true)}}
 </script>
 </body>
 </html>
-
