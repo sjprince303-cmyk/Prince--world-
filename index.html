@@ -1,3 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prince World</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f2f5;color:#222}
+header{background:#1877f2;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0}
+.container{max-width:650px;margin:auto;padding:12px}
+.card,.post,.pw-card{background:white;padding:15px;border-radius:12px;margin-bottom:15px;box-shadow:0 1px 4px #ccc}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{border:0;background:#1877f2;color:white;padding:11px 15px;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.5}
+.full{width:100%;margin-top:7px}
+.green{background:#147a48}
+.red{background:#c0392b}
+.gold{background:#d99b00}
+.pw-tabs{display:flex;gap:10px}
+.pw-tabs button{flex:1;background:#123b70}
+small{color:#777}
+nav{display:flex;justify-content:space-around;background:white;padding:14px;position:sticky;bottom:0}
+nav a{text-decoration:none;color:#1877f2;font-weight:bold}
+.hidden{display:none}
+.status{padding:10px;border-radius:8px;background:#eaf2ff}
+.boost-label{background:#fff3cd;color:#805b00;padding:5px 9px;border-radius:6px;display:inline-block;margin:5px 0}
+.comment-box{background:#f0f2f5;padding:9px;border-radius:9px;margin:7px 0}
+.like-button{background:#e8f0fe;color:#1877f2;font-weight:bold}
+.liked{background:#ffe5ec;color:#d62957}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🌍 Prince World</h2>
+<span>👤</span>
+</header>
+
+<div class="container">
+
+<div class="card" id="authBox">
+<h3>👤 Prince World Account</h3>
+<div id="authStatus" class="status">লগইন করুন অথবা নতুন অ্যাকাউন্ট খুলুন।</div>
+<input id="email" type="email" placeholder="আপনার ইমেইল">
+<input id="password" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+<button class="full" onclick="registerUser()">নতুন অ্যাকাউন্ট খুলুন</button>
+<button class="full green" onclick="loginUser()">লগইন করুন</button>
+<button class="full red hidden" id="logoutBtn" onclick="logoutUser()">লগআউট</button>
+</div>
+
+<div class="card">
+<h3>স্বাগতম Prince World-এ ❤️</h3>
+<p>কাজ খুঁজুন, কাজ পোস্ট করুন এবং সারা বিশ্বের মানুষের সঙ্গে যুক্ত হোন।</p>
+</div>
+
+<!-- SOCIAL POST -->
+<div class="card">
+<h3>What's on your mind?</h3>
+<textarea id="postText" rows="3" placeholder="তুমি কী ভাবছো?"></textarea>
+<button onclick="addPost()">পোস্ট করো</button>
+</div>
+
+<h3>📰 নিউজ ফিড</h3>
+<div id="feed"></div>
+
+<!-- JOB NETWORK -->
+<section class="card" id="pw-main">
+<h2 style="text-align:center;color:#123b70">🌍 PRINCE WORLD</h2>
+<p style="text-align:center">Local & International Job Network</p>
+
+<div class="pw-tabs">
+<button onclick="pwShow('local')">🏠 LOCAL</button>
+<button onclick="pwShow('world')">🌍 WORLD</button>
+</div>
+
+<h3 id="pw-heading">🏠 LOCAL JOB</h3>
+
+<input id="pw-title" placeholder="কাজের নাম">
+<textarea id="pw-description" placeholder="কাজের বিস্তারিত বিবরণ"></textarea>
+<input id="pw-country" placeholder="দেশের নাম">
+<input id="pw-city" placeholder="শহর / এলাকার নাম">
+<input id="pw-pay" placeholder="বেতন / পারিশ্রমিক">
+
+<div id="pw-recruit-box" class="hidden">
+<label>কোন দেশ থেকে কর্মী নিতে চান?</label>
+<input id="pw-recruit" placeholder="যেমন: Bangladesh">
+</div>
+
+<button class="full green" onclick="pwPost()">📢 কাজ পোস্ট করুন</button>
+
+<h3 id="pw-list-heading">📍 কাছের কাজগুলো</h3>
+<p id="pw-location-status"><small>অবস্থান শনাক্ত করা হচ্ছে...</small></p>
+<div id="pw-jobs">লোড হচ্ছে...</div>
+
+<p><small>চাকরির চুক্তি, নিয়োগকর্তা, ভিসা ও ওয়ার্ক পারমিট যাচাই করে এগিয়ে যান।</small></p>
+</section>
+
+<!-- ADMIN PANEL -->
+<section class="card hidden" id="adminPanel">
+<h3>👑 অ্যাডমিন বুস্ট নিয়ন্ত্রণ</h3>
+<div id="adminRequests">লোড হচ্ছে...</div>
+</section>
+
+</div>
+
+<nav>
 <a href="#">🏠 Home</a>
 <a href="#pw-main">💼 Jobs</a>
 <a href="#feed">📰 Feed</a>
@@ -588,3 +698,4 @@ window.rejectBoost=async function(id){
 </script>
 </body>
 </html>
+
