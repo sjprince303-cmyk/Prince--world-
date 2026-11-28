@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -14,76 +15,44 @@ body{
  color:#222;
 }
 header{
- background:#1877f2;
- color:white;
- padding:15px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- position:sticky;
- top:0;
+ background:#1877f2;color:white;padding:15px;
+ display:flex;justify-content:space-between;align-items:center;
 }
 header h2{margin:0}
-.container{
- max-width:600px;
- margin:auto;
- padding:12px;
+.container{max-width:650px;margin:auto;padding:12px}
+.card,.post,.pw-card{
+ background:white;padding:15px;border-radius:12px;
+ margin-bottom:15px;box-shadow:0 1px 4px #ccc;
 }
-.card{
- background:white;
- padding:15px;
- border-radius:12px;
- margin-bottom:15px;
- box-shadow:0 1px 4px #ccc;
-}
-textarea{
- width:100%;
- padding:12px;
- border:1px solid #ddd;
- border-radius:10px;
- resize:vertical;
+input,textarea{
+ width:100%;padding:12px;margin:6px 0;
+ border:1px solid #ccc;border-radius:8px;
+ font-size:15px;
 }
 button{
- border:0;
- background:#1877f2;
- color:white;
- padding:10px 16px;
- border-radius:8px;
- cursor:pointer;
+ border:0;background:#1877f2;color:white;
+ padding:11px 15px;border-radius:8px;cursor:pointer;
 }
-.post{
- background:white;
- padding:15px;
- border-radius:12px;
- margin-bottom:15px;
-}
-.post h4{margin:0 0 10px}
-.post p{line-height:1.5}
+button:disabled{opacity:.5}
+.full{width:100%;margin-top:7px}
+.green{background:#147a48}
+.red{background:#c0392b}
+.pw-tabs{display:flex;gap:10px}
+.pw-tabs button{flex:1;background:#123b70}
 .actions{
- display:flex;
- justify-content:space-around;
- border-top:1px solid #ddd;
- padding-top:12px;
- margin-top:12px;
+ display:flex;justify-content:space-around;
+ border-top:1px solid #ddd;padding-top:10px;margin-top:10px;
 }
-.actions button{
- background:#f0f2f5;
- color:#333;
-}
-nav{
- display:flex;
- justify-content:space-around;
- background:white;
- padding:12px;
- position:sticky;
- bottom:0;
-}
-nav a{
- text-decoration:none;
- color:#1877f2;
- font-weight:bold;
-}
+.actions button{background:#eee;color:#333}
 small{color:#777}
+nav{
+ display:flex;justify-content:space-around;
+ background:white;padding:14px;
+ position:sticky;bottom:0;
+}
+nav a{text-decoration:none;color:#1877f2;font-weight:bold}
+.hidden{display:none}
+.status{padding:10px;border-radius:8px;background:#eaf2ff}
 </style>
 </head>
 
@@ -96,228 +65,289 @@ small{color:#777}
 
 <div class="container">
 
-<div class="card">
-<h3>স্বাগতম Prince World-এ ❤️</h3>
-<p>তোমার বন্ধুদের সঙ্গে যুক্ত হও, পোস্ট করো এবং আনন্দ ভাগ করে নাও।</p>
+<!-- ACCOUNT -->
+<div class="card" id="authBox">
+<h3>👤 Prince World Account</h3>
+<div id="authStatus" class="status">লগইন করুন অথবা নতুন অ্যাকাউন্ট খুলুন।</div>
+
+<input id="email" type="email" placeholder="আপনার ইমেইল">
+<input id="password" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+
+<button class="full" onclick="registerUser()">নতুন অ্যাকাউন্ট খুলুন</button>
+<button class="full green" onclick="loginUser()">লগইন করুন</button>
+<button class="full red hidden" id="logoutBtn" onclick="logoutUser()">লগআউট</button>
 </div>
 
 <div class="card">
+<h3>স্বাগতম Prince World-এ ❤️</h3>
+<p>কাজ খুঁজুন, কাজ পোস্ট করুন এবং সারা বিশ্বের মানুষের সঙ্গে যুক্ত হোন।</p>
+</div>
+
+<!-- SOCIAL FEED -->
+<div class="card">
 <h3>What's on your mind?</h3>
-<textarea id="postText" rows="3"
-placeholder="তুমি কী ভাবছো?"></textarea>
-<br><br>
+<textarea id="postText" rows="3" placeholder="তুমি কী ভাবছো?"></textarea>
 <button onclick="addPost()">পোস্ট করো</button>
 </div>
 
 <h3>📰 নিউজ ফিড</h3>
-
 <div id="feed">
-
 <div class="post">
 <h4>🌍 Prince World</h4>
-<small>স্বাগতম আমাদের নতুন সামাজিক মাধ্যমে!</small>
-<p>এখানে সবাই মিলে নতুন বন্ধুত্ব তৈরি করব। ❤️</p>
-<div class="actions">
-<button onclick="likePost(this)">👍 Like 0</button>
-<button onclick="commentPost()">💬 Comment</button>
-<button onclick="sharePost()">↗ Share</button>
+<p>স্বাগতম আমাদের নতুন সামাজিক মাধ্যমে! ❤️</p>
 </div>
 </div>
 
+<!-- JOB NETWORK -->
+<section class="card" id="pw-main">
+<h2 style="text-align:center;color:#123b70">🌍 PRINCE WORLD</h2>
+<p style="text-align:center">Local & International Job Network</p>
+
+<div class="pw-tabs">
+<button onclick="pwShow('local')">🏠 LOCAL</button>
+<button onclick="pwShow('world')">🌍 WORLD</button>
 </div>
+
+<h3 id="pw-heading">🏠 LOCAL JOB</h3>
+
+<input id="pw-title" placeholder="কাজের নাম">
+<textarea id="pw-description" placeholder="কাজের বিস্তারিত বিবরণ"></textarea>
+<input id="pw-country" placeholder="দেশের নাম">
+<input id="pw-city" placeholder="শহর / এলাকার নাম">
+<input id="pw-pay" placeholder="বেতন / পারিশ্রমিক">
+
+<div id="pw-recruit-box" class="hidden">
+<label>কোন দেশ থেকে কর্মী নিতে চান?</label>
+<input id="pw-recruit" placeholder="যেমন: Bangladesh">
+</div>
+
+<button class="full green" onclick="pwPost()">📢 কাজ পোস্ট করুন</button>
+
+<h3 id="pw-list-heading">📍 কাছের কাজগুলো</h3>
+<p id="pw-location-status"><small>অবস্থান শনাক্ত করা হচ্ছে...</small></p>
+<div id="pw-jobs">লোড হচ্ছে...</div>
+
+<p><small>চাকরির চুক্তি, নিয়োগকর্তা, ভিসা ও ওয়ার্ক পারমিট যাচাই করে এগিয়ে যান।</small></p>
+</section>
 </div>
 
 <nav>
 <a href="#">🏠 Home</a>
-<a href="#postText">➕ Post</a>
+<a href="#pw-main">💼 Jobs</a>
 <a href="#feed">📰 Feed</a>
 </nav>
 
-<script>
-function addPost(){
- let input=document.getElementById("postText");
- let text=input.value.trim();
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
- if(!text){
- alert("আগে কিছু লিখুন!");
- return;
+<script>
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+ apiKey: "AIzaSyDh1JUYEpXOU13ekS6Jb1BmSewsUrWamiA",
+ authDomain: "prince-world-bafc9.firebaseapp.com",
+ databaseURL: "https://prince-world-bafc9-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "prince-world-bafc9",
+ storageBucket: "prince-world-bafc9.firebasestorage.app",
+ messagingSenderId: "855733444841",
+ appId: "1:855733444841:web:756acc925b39f800ead078",
+ measurementId: "G-SKNYRC4P3Q"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.database();
+
+let currentUser = null;
+let pwMode = "local";
+let pwLat = null;
+let pwLng = null;
+let allJobs = {};
+
+// REGISTRATION
+window.registerUser = async function(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ if(!email || !password){
+  alert("ইমেইল ও পাসওয়ার্ড লিখুন");
+  return;
+ }
+ if(password.length < 6){
+  alert("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে");
+  return;
  }
 
- let post=document.createElement("div");
- post.className="post";
+ try{
+  await auth.createUserWithEmailAndPassword(email,password);
+  alert("অ্যাকাউন্ট তৈরি হয়েছে!");
+ }catch(error){
+  alert("সমস্যা: "+error.message);
+ }
+};
 
- let title=document.createElement("h4");
- title.textContent="🌍 Prince World";
+// LOGIN
+window.loginUser = async function(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
 
- let time=document.createElement("small");
- time.textContent="এইমাত্র";
+ if(!email || !password){
+  alert("ইমেইল ও পাসওয়ার্ড লিখুন");
+  return;
+ }
 
- let content=document.createElement("p");
- content.textContent=text;
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+  alert("লগইন সফল হয়েছে!");
+ }catch(error){
+  alert("লগইন সমস্যা: "+error.message);
+ }
+};
 
- let actions=document.createElement("div");
- actions.className="actions";
+// LOGOUT
+window.logoutUser = async function(){
+ try{
+  await auth.signOut();
+  alert("লগআউট হয়েছে");
+ }catch(error){
+  alert(error.message);
+ }
+};
 
- let like=document.createElement("button");
- like.textContent="👍 Like 0";
- like.onclick=function(){likePost(like)};
+// AUTH STATUS
+auth.onAuthStateChanged(user=>{
+ currentUser = user;
 
- let comment=document.createElement("button");
- comment.textContent="💬 Comment";
- comment.onclick=commentPost;
+ const status = document.getElementById("authStatus");
+ const logout = document.getElementById("logoutBtn");
 
- let share=document.createElement("button");
- share.textContent="↗ Share";
- share.onclick=sharePost;
-
- actions.append(like,comment,share);
- post.append(title,time,content,actions);
-
- document.getElementById("feed").prepend(post);
- input.value="";
-}
-
-function likePost(button){
- let count=Number(button.textContent.match(/\d+/)[0]);
- button.textContent="👍 Like "+(count+1);
-}
-
-function commentPost(){
- alert("কমেন্ট ফিচার পরবর্তী সংস্করণে যোগ হবে!");
-}
-
-function sharePost(){
- if(navigator.share){
- navigator.share({title:"Prince World",text:"Prince World দেখুন!"});
+ if(user){
+  status.textContent = "লগইন করা হয়েছে: "+user.email;
+  logout.classList.remove("hidden");
+  listenJobs();
  }else{
- alert("Prince World-এ স্বাগতম!");
+  status.textContent = "আপনি লগইন করেননি।";
+  logout.classList.add("hidden");
+  allJobs = {};
+  document.getElementById("pw-jobs").textContent =
+   "চাকরি দেখতে ও পোস্ট করতে লগইন করুন।";
  }
+});
+
+// LOCAL / WORLD
+window.pwShow = function(mode){
+ pwMode = mode;
+
+ document.getElementById("pw-heading").textContent =
+ mode==="local"?"🏠 LOCAL JOB":"🌍 WORLD JOB";
+
+ document.getElementById("pw-recruit-box").classList.toggle(
+ "hidden",mode!=="world"
+ );
+
+ document.getElementById("pw-list-heading").textContent =
+ mode==="local"?"📍 কাছের কাজগুলো":"🌍 আন্তর্জাতিক চাকরি";
+
+ renderJobs();
+};
+
+// DATABASE LISTENER
+function listenJobs(){
+ db.ref("jobs").on("value",snapshot=>{
+  allJobs = snapshot.val() || {};
+  renderJobs();
+ },error=>{
+  document.getElementById("pw-jobs").textContent =
+   "Database সমস্যা: "+error.message;
+ });
 }
-</script>
-<!-- PRINCE WORLD LOCAL & WORLD -->
-<section id="pw-main" style="padding:16px;background:#f3f6fc;border-radius:14px;margin:15px 0;">
 
-<style>
-#pw-main *{box-sizing:border-box}
-.pw-tab{padding:13px;border:0;border-radius:9px;background:#123b70;color:white;font-weight:bold;flex:1}
-.pw-card{background:white;padding:14px;margin:12px 0;border-radius:10px;border:1px solid #ddd}
-.pw-field{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:7px}
-.pw-btn{padding:12px;background:#147a48;color:white;border:0;border-radius:8px;width:100%;margin-top:8px}
-</style>
+// JOB POST
+window.pwPost = async function(){
 
-<h2 style="color:#123b70;text-align:center">🌍 PRINCE WORLD</h2>
-<p style="text-align:center">Local & International Job Network</p>
+ if(!currentUser){
+  alert("আগে লগইন করুন");
+  return;
+ }
 
-<div style="display:flex;gap:10px">
-<button class="pw-tab" onclick="pwShow('local')">🏠 LOCAL</button>
-<button class="pw-tab" onclick="pwShow('world')">🌍 WORLD</button>
-</div>
+ const title = document.getElementById("pw-title").value.trim();
+ const description = document.getElementById("pw-description").value.trim();
+ const country = document.getElementById("pw-country").value.trim();
+ const city = document.getElementById("pw-city").value.trim();
+ const pay = document.getElementById("pw-pay").value.trim();
+ const recruit = document.getElementById("pw-recruit").value.trim();
 
-<div id="pw-form" style="background:white;padding:12px;margin-top:15px;border-radius:10px">
-<h3 id="pw-heading">🏠 LOCAL JOB</h3>
+ if(!title || !description || !country || !pay){
+  alert("কাজের নাম, বিবরণ, দেশ ও বেতন পূরণ করুন");
+  return;
+ }
 
-<input id="pw-title" class="pw-field" placeholder="কাজের নাম">
+ if(pwMode==="world" && !recruit){
+  alert("কোন দেশ থেকে কর্মী চান লিখুন");
+  return;
+ }
 
-<textarea id="pw-description" class="pw-field" placeholder="কাজের বিস্তারিত বিবরণ"></textarea>
+ const jobRef = db.ref("jobs").push();
 
-<input id="pw-country" class="pw-field" placeholder="দেশের নাম">
+ const job = {
+  uid: currentUser.uid,
+  email: currentUser.email,
+  mode: pwMode,
+  title: title,
+  description: description,
+  country: country,
+  city: city,
+  pay: pay,
+  recruit: pwMode==="world"?recruit:"",
+  lat: pwLat,
+  lng: pwLng,
+  date: new Date().toISOString()
+ };
 
-<input id="pw-city" class="pw-field" placeholder="শহর / এলাকার নাম">
+ try{
+  await jobRef.set(job);
 
-<input id="pw-pay" class="pw-field" placeholder="বেতন / পারিশ্রমিক">
+  ["pw-title","pw-description","pw-country","pw-city","pw-pay","pw-recruit"]
+  .forEach(id=>document.getElementById(id).value="");
 
-<div id="pw-recruit-box" style="display:none">
-<label>কোন দেশ থেকে কর্মী নিতে চান?</label>
-<input id="pw-recruit" class="pw-field" placeholder="যেমন: Bangladesh">
-</div>
+  alert("চাকরির পোস্ট Firebase-এ সংরক্ষিত হয়েছে!");
+ }catch(error){
+  alert("পোস্ট করা যায়নি: "+error.message);
+ }
+};
 
-<button class="pw-btn" onclick="pwPost()">📢 কাজ পোস্ট করুন</button>
-</div>
-
-<h3 id="pw-list-heading">📍 কাছের কাজগুলো</h3>
-<p id="pw-location-status" style="font-size:13px;color:#555">আপনার অবস্থান শনাক্ত করার চেষ্টা হচ্ছে...</p>
-<div id="pw-jobs"></div>
-
-<p style="font-size:12px;color:#777">
-নিয়োগকর্তার পরিচয়, চাকরির চুক্তি, ওয়ার্ক পারমিট এবং ভিসা যাচাই করে এগিয়ে যান।
-</p>
-</section>
-
-<script>
-(function(){
-let pwMode="local";
-let pwLat=null,pwLng=null;
-
+// DISTANCE
 function pwDistance(a,b,c,d){
  const R=6371;
  const rad=x=>x*Math.PI/180;
- const x=rad(c-a),y=rad(d-b);
+ const x=rad(c-a), y=rad(d-b);
  const h=Math.sin(x/2)**2+
  Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;
  return 2*R*Math.asin(Math.sqrt(h));
 }
 
-function pwGetJobs(){
- try{return JSON.parse(localStorage.getItem("pw_all_jobs")||"[]")}
- catch(e){return []}
-}
+// SHOW JOBS
+function renderJobs(){
+ const list = document.getElementById("pw-jobs");
+ list.innerHTML = "";
 
-window.pwShow=function(mode){
- pwMode=mode;
- document.getElementById("pw-heading").textContent=
- mode==="local"?"🏠 LOCAL JOB":"🌍 WORLD JOB";
- document.getElementById("pw-recruit-box").style.display=
- mode==="world"?"block":"none";
- document.getElementById("pw-list-heading").textContent=
- mode==="local"?"📍 কাছের কাজগুলো":"🌍 আন্তর্জাতিক চাকরি";
- pwRender();
-};
-
-window.pwPost=function(){
- const title=document.getElementById("pw-title").value.trim();
- const description=document.getElementById("pw-description").value.trim();
- const country=document.getElementById("pw-country").value.trim();
- const city=document.getElementById("pw-city").value.trim();
- const pay=document.getElementById("pw-pay").value.trim();
- const recruit=document.getElementById("pw-recruit").value.trim();
-
- if(!title||!description||!country||!pay){
-  alert("কাজের নাম, বিবরণ, দেশ ও বেতন পূরণ করুন");
-  return;
- }
- if(pwMode==="world"&&!recruit){
-  alert("কোন দেশ থেকে কর্মী নিতে চান লিখুন");
+ if(!currentUser){
+  list.textContent="চাকরি দেখতে লগইন করুন।";
   return;
  }
 
- const jobs=pwGetJobs();
- jobs.unshift({
- id:Date.now(),
- mode:pwMode,
- title,description,country,city,pay,recruit,
- lat:pwLat,lng:pwLng,
- date:new Date().toISOString()
- });
+ let jobs = Object.entries(allJobs)
+ .filter(([id,j])=>j && j.mode===pwMode);
 
- localStorage.setItem("pw_all_jobs",JSON.stringify(jobs));
-
- ["pw-title","pw-description","pw-country","pw-city","pw-pay","pw-recruit"]
- .forEach(id=>document.getElementById(id).value="");
-
- alert("আপনার কাজের পোস্ট সংরক্ষণ হয়েছে");
- pwRender();
-};
-
-function pwRender(){
- const list=document.getElementById("pw-jobs");
- list.innerHTML="";
- let jobs=pwGetJobs().filter(j=>j.mode===pwMode);
-
- if(pwMode==="local"&&pwLat!==null){
+ if(pwMode==="local" && pwLat!==null){
   jobs.sort((a,b)=>{
-   const da=a.lat==null?Infinity:pwDistance(pwLat,pwLng,a.lat,a.lng);
-   const db=b.lat==null?Infinity:pwDistance(pwLat,pwLng,b.lat,b.lng);
-   return da-db;
+   const da=a[1].lat==null?Infinity:
+    pwDistance(pwLat,pwLng,a[1].lat,a[1].lng);
+   const dbb=b[1].lat==null?Infinity:
+    pwDistance(pwLat,pwLng,b[1].lat,b[1].lng);
+   return da-dbb;
   });
  }
 
@@ -326,28 +356,28 @@ function pwRender(){
   return;
  }
 
- jobs.forEach(j=>{
+ jobs.forEach(([id,j])=>{
   const card=document.createElement("div");
   card.className="pw-card";
 
   const h=document.createElement("h3");
-  h.textContent=j.title;
+  h.textContent=j.title || "";
 
   const desc=document.createElement("p");
-  desc.textContent=j.description;
+  desc.textContent=j.description || "";
 
   const details=document.createElement("p");
-  details.textContent="📍 "+j.city+" "+j.country+" | 💰 "+j.pay;
+  details.textContent="📍 "+(j.city||"")+" "+(j.country||"")+" | 💰 "+(j.pay||"");
 
   card.append(h,desc,details);
 
   if(j.mode==="world"){
    const r=document.createElement("p");
-   r.textContent="🌐 কর্মী প্রয়োজন: "+j.recruit;
+   r.textContent="🌐 কর্মী প্রয়োজন: "+(j.recruit||"");
    card.append(r);
   }
 
-  if(j.mode==="local"&&pwLat!==null&&j.lat!==null){
+  if(pwMode==="local" && pwLat!==null && j.lat!==null && j.lat!==undefined){
    const distance=document.createElement("p");
    distance.textContent="📍 দূরত্ব: "+
     pwDistance(pwLat,pwLng,j.lat,j.lng).toFixed(1)+" কিমি";
@@ -355,34 +385,62 @@ function pwRender(){
   }
 
   const button=document.createElement("button");
-  button.className="pw-btn";
+  button.className="full";
   button.textContent="আমি কাজটি করতে আগ্রহী";
-  button.onclick=()=>alert("যোগাযোগের ব্যবস্থা Firebase ও ব্যবহারকারী অ্যাকাউন্ট যুক্ত করার পর চালু হবে।");
+  button.onclick=()=>{
+   alert("এই চাকরির যোগাযোগ ব্যবস্থা পরবর্তী ধাপে যুক্ত করা হবে।");
+  };
+
   card.append(button);
   list.append(card);
  });
 }
 
+// LOCATION
 if(navigator.geolocation){
  navigator.geolocation.getCurrentPosition(pos=>{
   pwLat=pos.coords.latitude;
   pwLng=pos.coords.longitude;
-  document.getElementById("pw-location-status").textContent=
-  "আপনার অবস্থান পাওয়া গেছে। কাছের কাজ আগে দেখানো হচ্ছে।";
-  pwRender();
+
+  document.getElementById("pw-location-status").textContent =
+   "অবস্থান পাওয়া গেছে। কাছের কাজ আগে দেখানো হবে।";
+
+  renderJobs();
  },()=>{
-  document.getElementById("pw-location-status").textContent=
-  "অবস্থান পাওয়া যায়নি। কাজের তালিকা সাধারণভাবে দেখানো হচ্ছে।";
+  document.getElementById("pw-location-status").textContent =
+   "অবস্থান পাওয়া যায়নি। সাধারণভাবে কাজ দেখানো হচ্ছে।";
  });
 }else{
- document.getElementById("pw-location-status").textContent=
- "এই ব্রাউজারে অবস্থান সুবিধা নেই।";
+ document.getElementById("pw-location-status").textContent =
+  "এই ব্রাউজারে অবস্থান সুবিধা নেই।";
 }
 
-pwShow("local");
-})();
-</script>
+// SOCIAL POST (TEMPORARY LOCAL)
+window.addPost = function(){
+ const input=document.getElementById("postText");
+ const value=input.value.trim();
 
+ if(!value){
+  alert("আগে কিছু লিখুন");
+  return;
+ }
+
+ const post=document.createElement("div");
+ post.className="post";
+
+ const heading=document.createElement("h4");
+ heading.textContent="🌍 "+(currentUser?currentUser.email:"Prince World");
+
+ const content=document.createElement("p");
+ content.textContent=value;
+
+ post.append(heading,content);
+ document.getElementById("feed").prepend(post);
+
+ input.value="";
+ alert("পোস্ট দেখানো হয়েছে। সামাজিক পোস্টের Firebase সংযোগ পরবর্তী ধাপে হবে।");
+};
+</script>
 
 </body>
 </html>
